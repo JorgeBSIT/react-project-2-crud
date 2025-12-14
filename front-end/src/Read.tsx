@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 
@@ -66,7 +66,7 @@ function Read() {
                 </div>
 
                 <div className="mb-3">
-                    <label className="form-label fw-semibold">Phone</label>
+                    <label className="form-label fw-semibold">Phone Number</label>
                     <input
                         className="form-control"
                         value={student.phone}
