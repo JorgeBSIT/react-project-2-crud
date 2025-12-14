@@ -43,6 +43,22 @@ app.post("/create", (req, res) => {
     });
 });
 
+app.get("/read/:id", (req, res) => {
+    const sql = "SELECT * FROM student WHERE id = ?";
+    db.query(sql, [req.params.id], (err, result) => {
+    if (err) {
+        return res.status(500).json({ error: "Server error" });
+    }
+
+    if (result.length === 0) {
+        return res.status(404).json({ error: "Student not found" });
+    }
+
+    return res.json(result[0]);
+    });
+});
+
+
 app.listen(8081, () => {
     console.log("Server is running on port 8081");
 });
