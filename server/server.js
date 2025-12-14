@@ -70,6 +70,16 @@ app.put("/update/:id", (req, res) => {
     });
 });
 
+app.delete("/delete/:id", (req, res) => {
+    const sql = "DELETE FROM student WHERE id = ?";
+    db.query(sql, [req.params.id], (err, result) => {
+        if(err) {
+            return res.status(500).json({ error: "Error in the server." });
+        }
+        return res.json({ message: "Student deleted successfully" });
+    });
+});
+
 app.listen(8081, () => {
     console.log("Server is running on port 8081");
 });

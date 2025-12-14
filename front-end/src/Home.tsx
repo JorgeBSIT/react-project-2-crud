@@ -22,6 +22,21 @@ function Home() {
       .finally(() => setLoading(false));
   }, []);
 
+  const handleDelete = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const button = e.currentTarget;
+    const row = button.closest("tr");
+    const id = row?.firstElementChild?.textContent;
+
+    if (id) {
+      axios.delete(`http://localhost:8081/delete/${id}`)
+        .then(() => {
+          // Remove the deleted row from the UI
+          setData(data.filter(student => student.id !== Number(id)));
+        })
+        .catch((err) => console.error(err));
+    }
+  };
+
   if (loading) {
     return <div className="text-center mt-5">Loading...</div>;
   }
@@ -78,6 +93,7 @@ function Home() {
                           Edit
                         </Link>
                         <button
+                          onClick={handleDelete}
                           className="btn btn-outline-danger btn-sm"
                           title="Delete"
                         >
